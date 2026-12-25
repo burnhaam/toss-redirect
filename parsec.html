@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파섹 열기</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#222}
+.card{background:#fff;padding:28px 24px;border-radius:14px;max-width:360px;width:88%;text-align:center;box-shadow:0 2px 16px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 8px}p{color:#666;margin:8px 0;font-size:14px;line-height:1.5}
+.btn{display:inline-block;margin-top:16px;padding:12px 22px;background:#6c47ff;color:#fff;text-decoration:none;border-radius:8px;font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>파섹 여는 중…</h1>
+<p>열리면 <b>Haams_Desktop</b> 을 누르세요.</p>
+<a class="btn" id="manual" href="#">파섹 앱 열기</a>
+</div>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var q=location.search||"";
+  var url=/Android/i.test(ua)
+    ? "intent://"+q+"#Intent;scheme=parsec;package=com.parsecgaming.parsec;end"
+    : "parsec://"+q.replace(/^\?/,"");
+  document.getElementById("manual").href=url;
+  location.href=url;
+})();
+</script>
+</body>
+</html>
