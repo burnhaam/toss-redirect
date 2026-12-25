@@ -22,7 +22,7 @@ h1{font-size:20px;margin:0 0 8px}p{color:#666;margin:8px 0;font-size:14px;line-h
   var ua=navigator.userAgent||"";
   var q=location.search||"";
   var url=/Android/i.test(ua)
-    ? "intent://"+q+"#Intent;scheme=parsec;package=com.parsecgaming.parsec;end"
+    ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.parsecgaming.parsec;end"
     : "parsec://"+q.replace(/^\?/,"");
   document.getElementById("manual").href=url;
   location.href=url;
