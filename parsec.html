@@ -14,16 +14,15 @@ h1{font-size:20px;margin:0 0 8px}p{color:#666;margin:8px 0;font-size:14px;line-h
 <body>
 <div class="card">
 <h1>파섹 여는 중…</h1>
-<p>열리면 <b>Haams_Desktop</b> 을 누르세요.</p>
+<p>플레이스토어가 뜨면 <b>[열기]</b>를 누르세요.</p>
+<p>앱이 열리면 <b>Haams_Desktop</b> 을 누르세요.</p>
 <a class="btn" id="manual" href="#">파섹 앱 열기</a>
 </div>
 <script>
 (function(){
-  var ua=navigator.userAgent||"";
-  var q=location.search||"";
-  var url=/Android/i.test(ua)
-    ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.parsecgaming.parsec;end"
-    : "parsec://"+q.replace(/^\?/,"");
+  var url=/Android/i.test(navigator.userAgent||"")
+    ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=tv.parsec.client;end"
+    : "parsec://";
   document.getElementById("manual").href=url;
   location.href=url;
 })();
