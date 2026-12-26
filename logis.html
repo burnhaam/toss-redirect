@@ -14,14 +14,13 @@ h1{font-size:20px;margin:0 0 8px}p{color:#666;margin:8px 0;font-size:14px;line-h
 <body>
 <div class="card">
 <h1>로지스허브 여는 중…</h1>
-<p>플레이스토어가 뜨면 <b>[열기]</b>를 누르세요.</p>
 <p>앱에서 미수금을 확인하고 결제하세요.</p>
 <a class="btn" id="manual" href="#">로지스허브 앱 열기</a>
 </div>
 <script>
 (function(){
   var url=/Android/i.test(navigator.userAgent||"")
-    ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.logishub.mobile.launcher.v5;end"
+    ? "intent://launcher#Intent;scheme=logishubapp;package=com.logishub.mobile.launcher.v5;end"
     : "https://www.logishub.net/";
   document.getElementById("manual").href=url;
   location.href=url;
